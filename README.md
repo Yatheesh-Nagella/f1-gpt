@@ -71,29 +71,52 @@ An AI-powered Formula 1 chatbot built with Next.js, OpenAI, and DataStax Astra D
 
 ```
 f1-gpt/
+├── .env                              # Local environment variables (DO NOT COMMIT)
+├── .git/                             # Git metadata
+├── .gitignore                        # Ignore rules
+├── .next/                            # Next.js build output (generated)
 ├── app/
 │   ├── api/
 │   │   └── chat/
-│   │       └── route.ts            # Chat API endpoint (OpenAI + Astra DB)
+│   │       └── route.ts              # Chat API: embeddings, Astra DB search, streaming, PostHog logging
 │   ├── assets/
-│   │   ├── background.jpeg         # Background image
-│   │   └── logo.webp               # F1 GPT logo
+│   │   ├── background.jpeg           # Background image
+│   │   └── logo.webp                 # App logo
 │   ├── components/
-│   │   ├── Bubble.tsx              # Chat bubble component
-│   │   ├── LoadingBubble.tsx       # Loading indicator bubble
-│   │   ├── PromptSuggestionsRow.tsx# Prompt suggestions row
-│   │   └── PromptSuggestionButton.tsx # Individual suggestion cards
-│   ├── global.css                  # Global styles with glassmorphism effects
-│   ├── layout.tsx                  # App root layout
-│   └── page.tsx                    # Main chat page
+│   │   ├── Bubble.tsx                # Chat bubble (user/assistant)
+│   │   ├── LoadingBubble.tsx         # Animated loading bubble
+│   │   ├── PromptSuggestionButton.tsx# Single suggestion card
+│   │   └── PromptSuggestionsRow.tsx  # Suggestions row/grid
+│   ├── global.css                    # Global styles (layout, chat UI, animations, feedback)
+│   ├── layout.tsx                    # Root layout (metadata + providers + global CSS)
+│   ├── page.tsx                      # Main chat page (uses ai/react useChat)
+│   └── providers/
+│       └── PostHogProvider.tsx       # Client analytics provider (PostHog)
+├── docs/                             # Documentation (currently empty)
+├── eslint.config.mjs                 # ESLint configuration
+├── LICENSE                           # MIT license
+├── next-env.d.ts                     # Next.js TypeScript types
+├── next.config.js                    # Next.js config (JS required)
+├── node_modules/                     # Installed dependencies
+├── package-lock.json                 # NPM lockfile
+├── package.json                      # Scripts and dependencies
+├── public/
+│   ├── favicon.ico
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
+├── README.md                         # Project overview and setup
 ├── scripts/
-│   └── loaddb.ts                   # Database seeding script
-├── .env.local                      # Environment variables (not committed)
-├── next.config.js                  # Next.js configuration
-├── package.json                    # Project dependencies
-├── tsconfig.json                   # TypeScript configuration
-├── README.md                       # Project documentation
-└── LICENSE                         # Project license
+│   └── loaddb.ts                     # Seed/ingest data into Astra DB (RAG)    
+├── tools/dashboards/                  # Dashboard management scripts
+│   ├── create_insights.js             # Creates PostHog insights for a dashboard via API
+│   └── createDashboards.ts            # (Scaffold) Programmatic dashboard creation (dotenv + fetch)
+├── styles/
+│   ├── Home.module.css                # Example CSS module (legacy/pattern)
+│   └── globals.css                    # Additional global styles (legacy/pattern)
+└── tsconfig.json                      # TypeScript configuration
 ```
 
 ## 🎮 Usage
@@ -249,7 +272,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 If you encounter any issues or have questions:
 - Open an issue on GitHub
 - Check the troubleshooting section above
-- Review the [live demo](https://f1-jcx8yjg0o-yatheesh-nagellas-projects.vercel.app/)
+- Review the [live demo](https://f1-gpt-eta.vercel.app/)
 - Consult the DataStax Astra DB documentation
 - Review OpenAI API documentation
 
