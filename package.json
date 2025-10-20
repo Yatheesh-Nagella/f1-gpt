@@ -16,7 +16,10 @@
     "langchain": "^0.1.36",
     "lucide-react": "^0.542.0",
     "next": "14.2.3",
+    "node-fetch": "^3.3.2",
     "openai": "^4.41.0",
+    "posthog-js": "^1.275.1",
+    "posthog-node": "^5.9.5",
     "puppeteer": "^19.11.1",
     "react": "^18",
     "react-dom": "^18",
@@ -24,11 +27,19 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
-    "@types/node": "^20",
+    "@types/node": "^20.19.21",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "eslint": "^9",
     "eslint-config-next": "15.5.2",
     "typescript": "^5"
-  }
+  },
+  "description": "An AI-powered Formula 1 chatbot built with Next.js, OpenAI, and DataStax Astra DB that provides intelligent answers about Formula 1 racing, drivers, teams, and history.",
+  "main": "next.config.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
